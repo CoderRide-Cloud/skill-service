@@ -24,6 +24,9 @@ public class SkillService {
     }
 
     public Skill createSkill(Skill skill) {
+        if (skillRepository.findByName(skill.getName()).isPresent()) {
+            throw new IllegalArgumentException("Skill already exists with name: " + skill.getName());
+        }
         return skillRepository.save(skill);
     }
 
